@@ -1,0 +1,2 @@
+Locat-paper (as used): 815394e46da611764a2b9316e628065966ef1a7e
+Locat (locat-0.1 checkout, used for spectralrh): 7b3bf2bbc594e2b66f2535e2dc7556f0ced73d77 (local), origin/main 7b3bf2bbc594e2b66f2535e2dc7556f0ced73d77

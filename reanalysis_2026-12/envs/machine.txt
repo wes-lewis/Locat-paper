@@ -1,0 +1,6 @@
+Linux 6.17.4-76061704-generic x86_64
+CPU(s):                                  24
+Model name:                              Intel(R) Core(TM) Ultra 9 285K
+               total        used        free      shared  buff/cache   available
+Mem:              93          30          17           1          45          53
+NVIDIA GeForce RTX 5070 Ti, 580.82.09

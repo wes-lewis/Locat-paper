@@ -101,8 +101,15 @@ definitional choice for the paper. (`results/08_benchmark`,
   the slowest part on larger datasets.
 
 ## Layout
+- `REPRODUCE.md`: which commands produced each results folder, and the two
+  switches in `rerun.py` that reproduce earlier runs exactly.
+- `setup_workspace.sh`: recreates the working directory, data and environments.
+- `envs/`: package versions for each environment, the LMD build change, the
+  repo commits used, and the machine.
 - `code/`: every script as run. Most expect a working directory containing
   `Locat-paper/` and, for the patched runs, the patch modules alongside.
+  The method changes are also in wes-lewis/Locat, branch `reeval-2026-12`, as
+  package modules with tests.
 - `results/NN_*`: outputs by analysis, numbered as above.
 - `results/logs/`: run logs with progress bars removed.
 - `figures/`: figures by analysis.

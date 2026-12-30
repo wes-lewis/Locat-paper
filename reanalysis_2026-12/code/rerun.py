@@ -36,8 +36,13 @@ def crossfit_depletion(self, gmm1, gene_prior, lambda_values, min_p0=0.10, min_e
     X = self._embedding; n = X.shape[0]
     f0 = np.clip(self._background_gmm.pdf(X), 1e-300, np.inf)
     expr = np.asarray(gene_prior) > 0
-    # split depends only on the seed and this gene's expressing cells, so results do not depend on gene order
-    rng = np.random.default_rng([SEED + 1000, zlib.crc32(np.flatnonzero(expr).astype(np.int64).tobytes())])
+    # split depends only on the seed and this gene's expressing cells, so results do not depend on gene order;
+    # CF_SPLIT=sequential reproduces the earlier runs, which drew splits from one stream in gene order
+    if os.environ.get("CF_SPLIT", "per_gene") == "sequential":
+        if _CF_RNG[0] is None: _CF_RNG[0] = np.random.default_rng(SEED + 1000)
+        rng = _CF_RNG[0]
+    else:
+        rng = np.random.default_rng([SEED + 1000, zlib.crc32(np.flatnonzero(expr).astype(np.int64).tobytes())])
     fold = rng.random(n) < 0.5
     ps = []
     eff = {1.0: [0, 0, 0.0], 1.5: [0, 0, 0.0]}  # lambda -> [k in region, expressing test cells, expected count]
@@ -69,9 +74,10 @@ def crossfit_depletion(self, gmm1, gene_prior, lambda_values, min_p0=0.10, min_e
 
 def dps_both(self, *a, **k):
     _MODE[0] = "density"; res = _dps(self, *a, **k)
-    _CF_LAST[0] = {}
-    res["crossfit_p"] = crossfit_depletion(self, a[0], a[1], k.get("lambda_values"))
-    res.update(_CF_LAST[0])
+    if os.environ.get("CROSSFIT", "1") == "1":  # CROSSFIT=0 reproduces the first-round reruns (no cross-fit)
+        _CF_LAST[0] = {}
+        res["crossfit_p"] = crossfit_depletion(self, a[0], a[1], k.get("lambda_values"))
+        res.update(_CF_LAST[0])
     _MODE[0] = "count"; alt = _dps(self, *a, **k)
     _MODE[0] = "density"
     res["count_mode"] = {kk: alt.get(kk) for kk in ["p_value", "best_lambda", "p0_abs", "obs_prop", "tested"]}

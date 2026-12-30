@@ -1,0 +1,9 @@
+LocalizedMarkerDetector commit: f3f9469c12b3bc75ffe7619a0143b4bc553564c7 (https://github.com/KlugerLab/LocalizedMarkerDetector)
+Only change: C++ standard, needed to build against current RcppArmadillo (requires C++14 or later).
+diff --git a/src/Makevars b/src/Makevars
+index a7f3510..e9d9765 100644
+--- a/src/Makevars
++++ b/src/Makevars
+@@ -1 +1 @@
+-CXX_STD = CXX11
++CXX_STD = CXX17

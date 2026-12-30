@@ -1,0 +1,5 @@
+dataset,cutoff,total,<50 cells,50-200,200-1000,>1000
+dermis,q<0.05 only,2029,0,377,997,655
+dermis,q<0.05 & ratio<=0.7,1006,0,356,486,164
+dermis,q<0.05 & ratio<=0.5,656,0,252,295,109
+dermis,q<0.05 & ratio<=0.3,224,0,102,108,14

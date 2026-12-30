@@ -1,0 +1,5 @@
+dataset,cutoff,total,<50 cells,50-200,200-1000,>1000
+kang_ctrl,q<0.05 only,2123,18,327,1237,541
+kang_ctrl,q<0.05 & ratio<=0.7,1824,18,325,1066,415
+kang_ctrl,q<0.05 & ratio<=0.5,1359,17,287,774,281
+kang_ctrl,q<0.05 & ratio<=0.3,732,16,163,399,154

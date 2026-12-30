@@ -1,0 +1,8 @@
+ranking,tau@100,tau@200,tau@400,frac>0.5@100,frac>0.5@400
+"published (final p, penalized)",0.612,0.595,0.541,0.67,0.53
+"revised: IUT p, ties in file order",0.601,0.573,0.528,0.7,0.49
+"revised: IUT p, ties by h_sens",0.601,0.573,0.528,0.7,0.49
+"revised: IUT p, ties by depletion ratio",0.601,0.573,0.528,0.7,0.49
+"revised: q<0.05 first, then by depletion ratio",0.623,0.595,0.538,0.72,0.52
+"revised: q<0.05 first, then by h_sens",0.629,0.592,0.536,0.72,0.51
+concentration p only,0.507,0.495,0.462,0.48,0.39

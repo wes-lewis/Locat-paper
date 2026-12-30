@@ -1,0 +1,5 @@
+dataset,cutoff,total,<50 cells,50-200,200-1000,>1000
+kang_stim,q<0.05 only,2046,5,231,1142,668
+kang_stim,q<0.05 & ratio<=0.7,1724,5,231,999,489
+kang_stim,q<0.05 & ratio<=0.5,1166,5,216,672,273
+kang_stim,q<0.05 & ratio<=0.3,637,5,144,338,150

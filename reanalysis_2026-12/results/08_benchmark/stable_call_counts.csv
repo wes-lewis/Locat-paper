@@ -1,0 +1,17 @@
+dataset,cutoff,calls,q_only,today_calls
+pbmc3k,0.5,198,627,1064
+pbmc3k,0.6,329,627,1064
+pbmc3k,0.7,455,627,1064
+pbmc3k,0.8,546,627,1064
+kang_ctrl,0.5,85,1803,561
+kang_ctrl,0.6,191,1803,561
+kang_ctrl,0.7,415,1803,561
+kang_ctrl,0.8,812,1803,561
+kang_stim,0.5,103,2643,443
+kang_stim,0.6,221,2643,443
+kang_stim,0.7,484,2643,443
+kang_stim,0.8,866,2643,443
+dermis,0.5,93,2336,322
+dermis,0.6,214,2336,322
+dermis,0.7,441,2336,322
+dermis,0.8,769,2336,322
